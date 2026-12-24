@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16090f);--ink:light-dark(#2a1520,#f6e9ee);--muted:light-dark(#6e5560,#c9b2bc);--rose:light-dark(#b3123a,#ff6f93);--band:#3b0f24;--line:light-dark(#ecd9e0,#3a2230);--card:light-dark(#fbf3f6,#22121a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,calc(50% - 600px));background:var(--band);color:#fff}
+nav.top a{color:#fff;text-decoration:none;margin-left:18px;font-weight:600}
+nav.top a.brand{margin:0;display:flex;align-items:center;gap:8px;font-family:Fraunces,Georgia,serif;font-size:20px}
+.hero{display:flex;align-items:center;gap:32px;flex-wrap:wrap;padding:48px max(16px,calc(50% - 600px)) 56px;background:var(--band);color:#fbe7ee}
+.hero>div{flex:1 1 380px}
+.hero h1{font-size:clamp(32px,5vw,52px);color:#fff}
+.hero p{font-size:18px;max-width:60ch}
+.hero img{flex:0 1 260px;max-width:60vw;height:auto;margin:auto}
+.btn{display:inline-block;background:#ff6f93;color:#3b0f24;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+main{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
+main section{margin-bottom:48px}
+main h2{font-size:32px}
+.apps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.apps li{background:var(--card);border-radius:16px;padding:20px}
+.apps h3{font-size:22px}
+.links{font-size:15px}
+.soon{color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+header.legal{background:var(--band);color:#fbe7ee;padding:32px max(16px,calc(50% - 360px))}
+header.legal h1{font-size:clamp(28px,4vw,40px);color:#fff}
+header.legal p{margin:0;color:#f5b8c9}
+main.legal{max-width:760px;font-size:17px}
+main.legal h2{font-size:24px;color:var(--rose);margin-top:32px}
+main.legal h3{font-size:19px;margin-top:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.note{font-size:14px;color:var(--muted)}
+.list li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;font-size:14px;color:var(--muted)}
