@@ -181,7 +181,7 @@ def home():
 <main>
 <section id="apps"><h2>Our apps</h2><ul class="apps">{app_cards(0)}</ul></section>
 <section class="two"><div><h2>Privacy first</h2><p>Our apps don’t ask you to create an account, and your progress stays on your phone. Each app has its own privacy policy listing exactly which services it uses.</p><p><a href="privacy/">All privacy policies</a></p></div>
-<div><h2>Get in touch</h2><p>Questions, problems or ideas? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>..</p><p><a href="support/">Support</a></p></div></section>
+<div><h2>Get in touch</h2><p>Questions, problems or ideas? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p><p><a href="support/">Support</a></p></div></section>
 </main>'''
     return page(SITE['company'], f'{SITE["company"]} makes Catholic and family apps and games for Android and iPhone.', body, wide=True)
 
