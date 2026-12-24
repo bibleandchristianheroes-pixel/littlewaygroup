@@ -25,5 +25,17 @@
     },
     "content_terms": "Scripture text is from the Douay-Rheims Bible (Challoner revision), which is in the public domain. Puzzles and quiz questions are generated from that text and checked automatically against it, but may contain mistakes; please report any you find. The app is a game and study aid and is not an official Church publication.",
     "content_note": "Scripture text in the app: Douay-Rheims Bible (Challoner revision), public domain."
+  },
+  {
+    "slug": "educel-jamb-cbt",
+    "name": "Educel JAMB CBT Prep 2027",
+    "tagline": "UTME CBT practice for Nigerian students: 27,000+ original questions in 22 subjects, timed mock exams, and study notes for the UTME novel and every Literature set text.",
+    "effective": "2026-12-23",
+    "android_package": "com.littlewaygroup.educeljamb",
+    "play_url": "",
+    "app_store_url": "",
+    "min_age": 13,
+    "custom_legal": true,
+    "note": "Privacy and terms are hand-written in legal/educel-jamb-cbt/ because the app has activation PINs, a partner website and question reports. Not affiliated with JAMB."
   }
 ]

@@ -35,3 +35,6 @@ th{background:var(--card)}
 .note{font-size:14px;color:var(--muted)}
 .list li{margin:6px 0}
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;font-size:14px;color:var(--muted)}
+
+/* contents list on long policies */
+main.legal nav.toc{display:flex;flex-direction:column;gap:.35em;margin:1em 0 1.5em;padding:.9em 1.1em;border-left:3px solid currentColor;opacity:.95}

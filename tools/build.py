@@ -61,7 +61,27 @@ def store_links(a):
 
 # ---------------------------------------------------------------- privacy
 
+def custom_legal(a, kind):
+    """Apps with their own server or partners (e.g. Educel) keep a hand-written
+    policy in legal/<slug>/<kind>.html instead of the generated one."""
+    path = os.path.join(ROOT, 'legal', a['slug'], f'{kind}.html')
+    if not a.get('custom_legal') or not os.path.exists(path):
+        return None
+    n = E(a['name'])
+    title = 'Privacy Policy' if kind == 'privacy' else 'Terms of Use'
+    other = ('terms', 'Terms of Use') if kind == 'privacy' else ('privacy', 'Privacy Policy')
+    body = f'''<header class="legal"><h1>{n} — {title}</h1><p>{E(SITE['company'])} · Effective {date_long(a['effective'])}</p></header>
+<main class="legal">
+{open(path, encoding='utf-8').read()}
+<p class="note"><a href="../../{other[0]}/{a['slug']}/">{other[1]} for {n}</a></p>
+</main>'''
+    return page(f'{a["name"]} – {title}', f'{title} for the {a["name"]} app by {SITE["company"]}.', body, depth=2)
+
+
 def privacy(a):
+    custom = custom_legal(a, 'privacy')
+    if custom:
+        return custom
     n = E(a['name'])
     st = a.get('settings', {})
     services = []
@@ -139,6 +159,9 @@ def privacy(a):
 # ---------------------------------------------------------------- terms
 
 def terms(a):
+    custom = custom_legal(a, 'terms')
+    if custom:
+        return custom
     n = E(a['name'])
     st = a.get('settings', {})
     secs = [('Using the app', 'You may use the app for your own personal, non-commercial use. Please don’t copy, resell, reverse-engineer or misuse the app.')]
@@ -199,6 +222,7 @@ def support():
 <main class="legal">
 <p>Email <a href="mailto:{SITE['email']}">{SITE['email']}</a> and tell us which app you use and what happened. A screenshot helps. We try to reply within a few days.</p>
 <h2>Common questions</h2>
+<h3>My activation PIN doesn’t work (Educel)</h3><p>Check each character, and make sure your phone is online. Each PIN works on one phone only; if you changed or reset your phone, ask the school, centre or sponsor that gave you the PIN to have it reset.</p>
 <h3>I bought something and it’s missing</h3><p>Open the app’s Settings and tap “Restore purchases”, signed in to the same Google or Apple account you bought with.</p>
 <h3>How do I cancel a subscription?</h3><p>Android: Google Play → your profile → Payments &amp; subscriptions → Subscriptions. iPhone: Settings → your name → Subscriptions. Deleting the app doesn’t cancel it.</p>
 <h3>I got a new phone. Will my progress move?</h3><p>Progress is saved on your phone. If your phone’s backup is turned on, it is usually restored when you set up the new phone with the same account.</p>
